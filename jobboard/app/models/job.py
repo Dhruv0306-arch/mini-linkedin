@@ -1,0 +1,32 @@
+from datetime import datetime
+
+from typing import Optional
+
+from sqlalchemy import DateTime , ForeignKey, String , Text , func
+from sqlalchemy.dialects.postgresql import ARRAY
+
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database import Base
+
+class Job(Base):
+    __tablename__ = "jobs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(255), index=True)
+    company_name: Mapped[str] = mapped_column(String(255))
+    location: Mapped[str] = mapped_column(String(255), index=True)
+    description: Mapped[str] = mapped_column(Text)
+    skills: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
+    salary_min: Mapped[Optional[int]] = mapped_column(nullable=True)
+    salary_max: Mapped[Optional[int]] = mapped_column(nullable=True)
+    remote: Mapped[bool] = mapped_column(default=False)
+
+    posted_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    poster: Mapped["User"] = relationship(back_populates="jobs")
+    applications: Mapped[list["Application"]] = relationship(
+        back_populates="job", cascade="all, delete-orphan"
+    )
