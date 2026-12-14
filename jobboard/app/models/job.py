@@ -1,16 +1,21 @@
 from datetime import datetime
-
 from typing import Optional
 
-from sqlalchemy import DateTime , ForeignKey, String , Text , func
+from sqlalchemy import DateTime, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import ARRAY
-
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
+from typing import TYPE_CHECKING, Optional   # extend your existing typing import
+
+if TYPE_CHECKING:
+    from app.models.user import User
+    from app.models.application import Application
+
 class Job(Base):
     __tablename__ = "jobs"
+
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(255), index=True)
     company_name: Mapped[str] = mapped_column(String(255))
