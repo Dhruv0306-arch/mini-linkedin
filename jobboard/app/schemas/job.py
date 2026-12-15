@@ -38,7 +38,7 @@ class JobOut(JobBase):
 
 class JobListOut(BaseModel):
     total: int
+    total_pages: int
     page: int
     page_size: int
     results: list[JobOut]
-    
