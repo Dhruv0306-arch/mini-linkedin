@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eaf3fc;
+  --color-brand-100: #d4e7f9;
+  --color-brand-500: #2a7fd4;
+  --color-brand-600: #0a66c2;
+  --color-brand-700: #004182;
+  --color-surface: #f3f2ef;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus ring that matches the brand colour */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
